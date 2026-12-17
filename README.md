@@ -56,7 +56,7 @@ The quote check needs the policy as text. For a photo or PDF, the page asks the 
 
 ## Built with
 
-HTML, CSS and JavaScript in one file, and the Gemini API (`gemini-3.8-flash`).
+HTML, CSS and JavaScript in one file, and the Gemini API (`gemini-3.8-flash`, with `gemini-3.5-flash-lite` as a backup).
 
 ## Author
 

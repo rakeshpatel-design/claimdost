@@ -104,7 +104,8 @@ ul{padding:0;margin:14px 0 0;list-style:none}li{padding-block:10px;border-bottom
 {
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const rs=n=>'₹'+Math.round(n).toLocaleString('en-IN'),num=v=>{const n=typeof v==='number'?v:parseFloat(String(v).replace(/[^\d.]/g,''));return isFinite(n)?Math.max(0,n):0};
-const MODEL='gemini-3.8-flash';
+// Tried in order. The second, lighter model is used if the first is slow or busy.
+const MODELS=['gemini-3.8-flash','gemini-3.5-flash-lite'],WAIT=self.CLAIMDOST_WAIT||40000;
 
 const POLICY=`NAMUNA GENERAL INSURANCE (made-up insurer)
 Parivar Health Policy. Sum insured: Rs 5,00,000
@@ -237,12 +238,22 @@ async function ai(task){
  if(sample)return sample.json(text,att.length?{images:att}:{});
  const key=$('key').value.trim();if(!key)throw Error('Add a Gemini API key for live AI, or choose "Show saved example".');
  const parts=[{text}];for(const f of att)parts.push({inlineData:{mimeType:f.type,data:await b64(f)}});
- const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},body:JSON.stringify({contents:[{role:'user',parts}],generationConfig:{responseMimeType:'application/json'}})});
- const d=await r.json().catch(()=>({}));if(!r.ok)throw Error('Gemini could not answer: '+(d.error?.message||r.status));
- const out=(d.candidates?.[0]?.content?.parts||[]).filter(p=>!p.thought).map(p=>p.text||'').join('');
+ const body=JSON.stringify({contents:[{role:'user',parts}],generationConfig:{responseMimeType:'application/json',thinkingConfig:{thinkingLevel:'low'}}});
+ let out='',why='';
+ for(const m of MODELS){
+  const stop=new AbortController,t=setTimeout(()=>stop.abort(),WAIT);
+  try{
+   const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`,{method:'POST',signal:stop.signal,headers:{'Content-Type':'application/json','x-goog-api-key':key},body});
+   const d=await r.json().catch(e=>{if(stop.signal.aborted)throw e;return{}});
+   if(r.ok){out=(d.candidates?.[0]?.content?.parts||[]).filter(p=>!p.thought).map(p=>p.text||'').join('');if(out)break;why='Gemini sent an empty reply.'}
+   else{why='Gemini could not answer: '+(d.error?.message||r.status);if(![404,429].includes(r.status)&&r.status<500)break}
+  }catch{why=stop.signal.aborted?'Gemini took too long to answer.':'Could not reach Gemini. Check your internet connection.'}
+  finally{clearTimeout(t)}
+ }
+ if(!out)throw Error(why+' Try again, or choose "Show saved example".');
  return JSON.parse(out.replace(/^```(json)?|```$/g,''));
 }
-async function work(btn,note,fn){fail('');btn.disabled=true;$(note).textContent=T('busy');try{await fn()}catch(e){fail(e.code==='not_granted'?'AI access was not allowed for this page.':e instanceof SyntaxError?'The AI reply could not be read. Try again.':e.message||'Something went wrong. Try again.')}btn.disabled=false;$(note).textContent=''}
+async function work(btn,note,fn){fail('');btn.disabled=true;const t0=Date.now(),say=()=>$(note).textContent=T('busy')+' '+Math.round((Date.now()-t0)/1000)+'s';say();const tick=setInterval(say,1000);try{await fn()}catch(e){fail(e.code==='not_granted'?'AI access was not allowed for this page.':e instanceof SyntaxError?'The AI reply could not be read. Try again.':e.message||'Something went wrong. Try again.')}clearInterval(tick);btn.disabled=false;$(note).textContent=''}
 
 const runClaim=()=>work($('run'),'busy',async()=>{
  const r=await ai(`Check every line of the bill against the policy. Return {"items":[{"name":string,"billed":number,"covered":number,"status":"covered"|"partial"|"not_covered"|"unclear","reason":string,"clause":string,"quote":string}],"documents":[{"name":string,"status":"have"|"missing"}],"steps":[string]}. "billed" and "covered" are rupees without commas. Do not include the total as an item. If unclear, covered is 0. "documents" lists every paper the policy asks for, marked have only if the person says they have it. "steps" has up to 3 actions, most useful first.`);
