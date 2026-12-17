@@ -2,7 +2,7 @@
 
 **Scan at the hospital desk. Understand the claim. Cover the whole family.**
 
-An AI helper for health insurance claims in India. A family scans a QR at the hospital desk and says where they are: being admitted, getting discharged, or dealing with a claim that was cut. Add a policy and a hospital bill, and ClaimDost shows what is likely covered, what you may pay and which papers are missing, in English or Hindi.
+An AI helper for health insurance claims in India. A family scans a QR at the hospital desk and says where they are: being admitted, getting discharged, or dealing with a claim that was cut. Add a policy and a hospital bill, and ClaimDost shows what is likely covered, what you may pay and which papers are missing, in English, Hindi or Marathi.
 
 Built for the Paytm Build for India AI Hackathon, Mumbai, December 2026.
 Team: **Euphoria**  
@@ -22,7 +22,7 @@ Theme: **4. Insurance: from afterthought to default**
 - Answers questions about the policy
 - Checks an insurer's deduction letter and drafts a query
 - Asks who at home has no cover and lists what to check before choosing cover for them
-- Works in English and Hindi, and can read the result aloud
+- Works in English, Hindi and Marathi, and can read the result aloud
 
 ## Try it
 
