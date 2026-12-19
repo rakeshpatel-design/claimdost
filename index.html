@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>ClaimDost</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg viewBox='0 0 160 160' width='64' height='64' aria-label='ClaimDost logo: a scan frame around a magnifier with a tick' style='width:64px;height:64px;flex:none'%3E%3Crect width='160' height='160' rx='38' fill='%232b1440'/%3E%3Cpath d='M34 58V34h24M126 58V34H102M34 102v24h24M126 102v24H102' fill='none' stroke='%23ffc93c' stroke-width='8' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='74' cy='74' r='30' fill='%23fffdf6' stroke='%23ffc93c' stroke-width='8'/%3E%3Cpath d='M61 74l9 9 18-19' fill='none' stroke='%232b1440' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M96 96l16 16' stroke='%23ffc93c' stroke-width='11' stroke-linecap='round'/%3E%3C/svg%3E">
 <meta name="claude:search" content="ClaimDost is a prototype AI helper for Indian health insurance claims. A person adds a policy and a hospital bill, and sees the bill marked up line by line: what is likely covered, what they may pay, and the policy clause behind it, in English, Hindi or Marathi. It also lists missing papers, checks an insurer's deduction letter and drafts a query.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Devanagari:wght@400;600;800&family=Anek+Latin:wght@400;600;800&display=swap">
@@ -36,7 +37,7 @@ header p{font-size:19px;max-width:36em;margin-top:14px}
 header :focus-visible{outline-color:var(--on)}
 </style>
 <header><div class="w">
-<div class="top"><span class="brand">ClaimDost</span><div class="lang" role="group" aria-label="Language"><button id="en" aria-pressed="true">English</button><button id="hi" aria-pressed="false" lang="hi">हिन्दी</button><button id="mr" aria-pressed="false" lang="mr">मराठी</button></div></div>
+<div class="top"><span class="brand" style="display:flex;align-items:center;gap:12px"><svg viewBox="0 0 160 160" width="44" height="44" aria-hidden="true" style="width:44px;height:44px;flex:none"><rect width="160" height="160" rx="38" fill="#2b1440"/><path d="M34 58V34h24M126 58V34H102M34 102v24h24M126 102v24H102" fill="none" stroke="#ffc93c" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="74" cy="74" r="30" fill="#fffdf6" stroke="#ffc93c" stroke-width="8"/><path d="M61 74l9 9 18-19" fill="none" stroke="#2b1440" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M96 96l16 16" stroke="#ffc93c" stroke-width="11" stroke-linecap="round"/></svg>ClaimDost</span><div class="lang" role="group" aria-label="Language"><button id="en" aria-pressed="true">English</button><button id="hi" aria-pressed="false" lang="hi">हिन्दी</button><button id="mr" aria-pressed="false" lang="mr">मराठी</button></div></div>
 <h1 data-t="h1">Know what your health policy will pay before discharge</h1>
 <p data-t="lead">Add your policy and hospital bill. ClaimDost marks each line, shows the clause behind it and lists the papers you still need.</p>
 <h2 data-t="startH" style="margin-top:30px">You scanned the QR at the hospital desk. Where are you now?</h2>
